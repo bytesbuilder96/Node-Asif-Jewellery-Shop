@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 99%;
+    --foreground: 30 10% 15%;
+
+    --card: 40 25% 98%;
+    --card-foreground: 30 10% 15%;
+
+    --popover: 40 20% 99%;
+    --popover-foreground: 30 10% 15%;
+
+    --primary: 38 35% 45%;
+    --primary-foreground: 40 20% 99%;
+
+    --secondary: 35 20% 95%;
+    --secondary-foreground: 30 10% 15%;
+
+    --muted: 35 15% 93%;
+    --muted-foreground: 30 5% 45%;
+
+    --accent: 38 45% 50%;
+    --accent-foreground: 40 20% 99%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 15% 88%;
+    --input: 35 15% 88%;
+    --ring: 38 35% 45%;
+
+    --radius: 0.25rem;
+
+    /* Custom luxury tokens */
+    --gold: 38 45% 55%;
+    --gold-light: 38 35% 75%;
+    --gold-dark: 38 40% 35%;
+    --ivory: 40 30% 97%;
+    --champagne: 35 25% 92%;
+    --charcoal: 30 10% 20%;
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(30 10% 15% / 0.08);
+    --shadow-hover: 0 8px 30px -6px hsl(30 10% 15% / 0.12);
+    --shadow-card: 0 2px 12px -2px hsl(30 10% 15% / 0.06);
+
+    /* Transitions */
+    --transition-elegant: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    --transition-quick: all 0.2s ease;
+  }
+
+  .dark {
+    --background: 30 10% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 30 10% 10%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 30 10% 8%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 38 45% 60%;
+    --primary-foreground: 30 10% 8%;
+
+    --secondary: 30 10% 15%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 30 10% 18%;
+    --muted-foreground: 35 10% 60%;
+
+    --accent: 38 45% 55%;
+    --accent-foreground: 30 10% 8%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 40 20% 95%;
+
+    --border: 30 10% 20%;
+    --input: 30 10% 20%;
+    --ring: 38 45% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer components {
+  .font-serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-sans {
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .luxury-underline {
+    @apply relative inline-block;
+  }
+
+  .luxury-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-[1px] bg-primary transition-all duration-500;
+  }
+
+  .luxury-underline:hover::after {
+    @apply w-full;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  .product-hover {
+    @apply transition-all duration-500 ease-out;
+  }
+
+  .product-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .image-zoom {
+    @apply overflow-hidden;
+  }
+
+  .image-zoom img {
+    @apply transition-transform duration-700 ease-out;
+  }
+
+  .image-zoom:hover img {
+    transform: scale(1.05);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .tracking-luxury {
+    letter-spacing: 0.2em;
+  }
+
+  .tracking-wide-luxury {
+    letter-spacing: 0.15em;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
